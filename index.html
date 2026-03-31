@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Professor - AI Lecturer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      /* Slate 900 */
+      color: #e2e8f0;
+      /* Slate 200 */
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+  <style>
+    @media print {
+
+      /* Step 1: Remove ALL overflow clipping — the root cause of blank pages */
+      *,
+      *::before,
+      *::after {
+        overflow: visible !important;
+      }
+
+      /* Step 2: Reset page-level containers */
+      html,
+      body {
+        height: auto !important;
+        background: white !important;
+        color: black !important;
+      }
+
+      /* Step 3: Make every React wrapper block-level with auto height */
+      #root,
+      #root>div,
+      #root>div>div,
+      main {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: unset !important;
+        width: 100% !important;
+      }
+
+      /* Step 4: Hide sidebar (first child of the root flex container) */
+      #root>div> :first-child {
+        display: none !important;
+      }
+
+      /* Step 5: Hide all UI chrome marked no-print */
+      .no-print {
+        display: none !important;
+      }
+
+      /* Step 6: Exam area fills page */
+      .exam-print-area {
+        display: block !important;
+        height: auto !important;
+        width: 100% !important;
+      }
+
+      /* Step 7: Exam paper — clean white A4 style */
+      .exam-paper-content {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: white !important;
+        padding: 0 !important;
+        color: black !important;
+      }
+
+      .exam-paper-content * {
+        color: black !important;
+        background: transparent !important;
+      }
+
+      /* Step 8: Page break hints */
+      h2,
+      h3 {
+        page-break-after: avoid;
+      }
+
+      pre,
+      blockquote,
+      table {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

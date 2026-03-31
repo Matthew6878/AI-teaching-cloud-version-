@@ -1,0 +1,7 @@
+{
+  "name": "AI Professor",
+  "description": "An intelligent AI lecturer designed to explain complex concepts with clarity, structure, and patience.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
